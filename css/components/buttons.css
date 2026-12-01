@@ -1,0 +1,34 @@
+/* ============================================================
+   buttons.css
+   Buttons, icon buttons and text links.
+   ============================================================ */
+/* ============================ Buttons ============================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 19px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;transition:background .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease);background:transparent;color:var(--ink);white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 1px 2px rgba(23,37,27,.18)}
+.btn-primary:hover{background:var(--green-600);border-color:var(--green-600)}
+[data-theme="dark"] .btn-primary{color:#0c1a10}
+[data-theme="dark"] .btn-primary:hover{color:#0c1a10}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+[data-theme="dark"] .btn-outline:hover{color:var(--green)}
+.btn-ghost{color:var(--ink-2)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn-soft{background:var(--green-50);color:var(--green-700);border-color:transparent}
+.btn-soft:hover{background:color-mix(in srgb,var(--green) 16%,var(--bg))}
+[data-theme="dark"] .btn-soft{color:var(--green)}
+.btn-danger{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+.btn-danger:hover{background:color-mix(in srgb,var(--red) 18%,var(--surface))}
+[data-theme="dark"] .btn-danger{color:var(--red)}
+.btn-white{background:var(--surface);color:var(--green-900);border-color:transparent}
+[data-theme="dark"] .btn-white{background:#fff;color:#12351c}
+.btn-sm{min-height:38px;padding:8px 13px;font-size:13.5px;border-radius:8px}
+.btn-lg{min-height:52px;padding:14px 24px;font-size:16px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.text-link{color:var(--green-700);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+[data-theme="dark"] .text-link{color:var(--green)}
+.text-link:hover{text-decoration:underline;text-underline-offset:3px}

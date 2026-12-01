@@ -1,0 +1,33 @@
+/* ============================================================
+   header.css
+   Public top note and site header / navigation.
+   ============================================================ */
+/* ============================ Public shell ============================ */
+.top-note{background:var(--green-900);color:#e9f0e3;font-size:12.5px;letter-spacing:.01em}
+.top-note .container{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:36px;flex-wrap:wrap}
+.top-note strong{color:#fff;font-weight:600}
+.top-note a{color:#dbe7d4;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.top-note a:hover{color:#fff;text-decoration:underline}
+.site-header{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.site-header .container{display:flex;align-items:center;gap:26px;min-height:74px}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--green);display:grid;grid-template-columns:repeat(3,5px);grid-auto-rows:5px;gap:3px;place-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.brand-mark i{background:#eaf2e5;border-radius:1.5px}
+.brand-mark i:nth-child(3n){background:#aed3a6}
+.brand-mark i:last-child{background:#efb35c}
+.brand-word{display:flex;flex-direction:column;line-height:1}
+.brand-word b{font-family:var(--font-head);font-size:21px;letter-spacing:-.045em;font-weight:700}
+.brand-word small{font-size:9.5px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-top:3px;font-weight:600}
+.site-nav{display:flex;align-items:center;gap:4px;flex:1}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a[aria-current="page"]{color:var(--green-700);font-weight:700;background:var(--green-50)}
+[data-theme="dark"] .site-nav a[aria-current="page"]{color:var(--green)}
+.header-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);width:42px;height:42px;border-radius:9px;display:grid;place-items:center}
+.theme-toggle:hover{background:var(--surface-2)}
+.menu-toggle{display:none}
+.site-header .staff-link{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink-2);padding:10px 8px;display:inline-flex;align-items:center;gap:6px;border-radius:8px}
+.site-header .staff-link:hover{background:var(--surface-2);color:var(--ink)}
+.header-avoid-actions{flex:none}
+.mobile-nav{display:none}

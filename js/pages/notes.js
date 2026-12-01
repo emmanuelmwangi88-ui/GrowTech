@@ -1,0 +1,33 @@
+/* ============================================================
+   js/pages/notes.js
+   Build and security notes page.
+   ============================================================ */
+import { pageHero, pageTitle, publicShell } from '../components/public-shell.js';
+import { icon } from '../core/icons.js';
+
+/* ---- build & security notes ============================ */
+export function renderNotes(){
+  pageTitle('Build & security notes');
+  return publicShell(`
+  ${pageHero('For the project team','How this prototype is built.','A short, plain-language reference for the single-file front-end preview: what is mocked, the data model, and how the same behaviour should be enforced in Supabase.',`<a href="#/" data-route>Home</a>${icon('chevronRight',12)}<span aria-current="page">Build notes</span>`)}
+  <div class="container"><div class="notes-page">
+    <div class="notes-grid">
+      <section class="notes-card notes-wide"><h2>What this preview does — and what it does not</h2><p>This is a complete front-end demonstration. The public site, staff dashboard, order tracking, tray loans, batch stock and admin tools are usable, and data persists in this browser's <code>localStorage</code>.</p><p><strong>Not included here:</strong> a live Supabase project, Vercel serverless functions, real M-Pesa credentials and real SMS. Those depend on secrets and infrastructure that must never ship in front-end code. The UI is structured so those calls can replace the local store module-by-module.</p><p>Demo accounts: <code>owner@growtechnurseries.co.ke</code> / <code>growtech</code> (admin) and <code>staff@growtechnurseries.co.ke</code> / <code>growtech</code> (staff).</p></section>
+      <section class="notes-card"><h2>Data model</h2><p>Tables: <code>profiles</code>, <code>customers</code>, <code>varieties</code>, <code>batches</code>, <code>orders</code>, <code>order_items</code>, <code>tray_loans</code>, <code>payments</code>, <code>settings</code>, <code>audit_log</code>, plus <code>order_events</code>, <code>customer_requests</code> and <code>tray_deposit_events</code>.</p><ul><li>Statuses constrained with CHECK rules.</li><li><code>trays_damaged + trays_missing &lt;= trays_issued</code>.</li><li>Loan status derived in SQL: returned, overdue, out.</li><li>Loan period, deposit per tray and replacement fee stored in <code>settings</code>.</li><li>Order code is unique; customer phone is unique.</li><li>Deposits are an append-only ledger (received, retained, refunded), never one overwritten field.</li><li>Customer accounts are separate from staff profiles. A customer can read only their own record, orders and loans.</li></ul></section>
+      <section class="notes-card"><h2>Security rules to port</h2><ul><li>RLS enabled on every table, including <code>settings</code> and <code>audit_log</code>.</li><li>Anonymous: SELECT active varieties and available batch fields only; INSERT order through a controlled function. No reads of customers, payments, loans or orders.</li><li>Tracking uses a SECURITY DEFINER function requiring both phone and order code. It returns only that order's safe fields.</li><li>Staff may create and edit orders, customers, batches and loans. Delete and role management are admin-only.</li><li>Audit rows written by database triggers; clients cannot update or delete the log.</li><li>Service role, M-Pesa and SMS keys live only in Vercel environment variables consumed by <code>/api</code>.</li></ul></section>
+      <section class="notes-card notes-wide"><h2>RLS test checklist (run in the Supabase SQL editor and app)</h2><ul class="checklist">
+        <li>${icon('check',12)}<span><strong>Logged out:</strong> read <code>varieties</code> returns active rows only. Reading <code>customers</code>, <code>orders</code>, <code>tray_loans</code>, <code>payments</code>, <code>profiles</code> or <code>audit_log</code> returns zero rows or permission denied.</span></li>
+        <li>${icon('check',12)}<span><strong>Logged out:</strong> insert an order through the RPC only. Direct <code>INSERT</code> into orders fails. The RPC can't set a status other than <code>new</code>.</span></li>
+        <li>${icon('check',12)}<span><strong>Tracking:</strong> correct phone + code returns one order; wrong phone returns nothing; guessing a code returns nothing.</span></li>
+        <li>${icon('check',12)}<span><strong>Staff:</strong> can read customers, orders, batches and loans; can insert/edit but any DELETE is denied. Staff cannot read or change other profiles or roles.</span></li>
+        <li>${icon('check',12)}<span><strong>Admin:</strong> can read the audit log, manage roles and delete permitted records. Admin actions appear in <code>audit_log</code> with the actor.</span></li>
+        <li>${icon('check',12)}<span><strong>Constraints:</strong> a loan with <code>trays_damaged &gt; trays_issued</code> is rejected. A return date before issue date is rejected. A duplicate customer phone is rejected.</span></li>
+        <li>${icon('check',12)}<span><strong>Customer accounts:</strong> a customer session can read only its own <code>customers</code> row, its own orders/order items, its own tray loans and deposit ledger, and its own requests. It cannot read another customer's record or call any staff mutation.</span></li>
+        <li>${icon('check',12)}<span><strong>Deposit ledger:</strong> only staff proceed deposit events. Customers can read their own events but cannot insert, update or delete them. Retained and refunded totals can never exceed deposits received on the loan.</span></li>
+        <li>${icon('check',12)}<span><strong>Change requests:</strong> a customer may insert a request only for an order linked to their own customer id. Staff can read and resolve; only the owner can delete a resolved request.</span></li>
+        <li>${icon('check',12)}<span><strong>Secrets:</strong> search the built front-end bundle for <code>service_role</code>, M-Pesa keys and SMS keys — no matches.</span></li>
+      </ul></section>
+      <section class="notes-card notes-wide"><h2>Suggested Vercel / Supabase layout</h2><p>The production build moves this UI into <code>js/pages/</code> and <code>js/api/</code>, with migrations in <code>supabase/migrations/</code> and secrets consumed only by <code>/api/mpesa-stk.js</code>, <code>/api/mpesa-callback.js</code> and <code>/api/send-sms.js</code>. Each phase's migration should be rerunnable against a new Supabase project.</p><div class="hero-ctas"><a class="btn btn-primary" href="#/staff/login" data-route>Try the staff dashboard ${icon('arrow',15)}</a><a class="btn btn-outline" href="#/" data-route>Back to the site</a></div></section>
+    </div>
+  </div></div>`, '');
+}

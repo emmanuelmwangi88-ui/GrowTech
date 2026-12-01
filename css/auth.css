@@ -1,0 +1,52 @@
+/* ============================================================
+   auth.css
+   Sign-in and registration screens for customers and staff.
+   ============================================================ */
+/* ============================ Login ============================ */
+.auth-page{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;background:var(--bg)}
+.auth-visual{position:relative;overflow:hidden;background:var(--green-900);display:flex;flex-direction:column;justify-content:space-between;padding:32px 34px;color:#dce8d6;min-height:100vh}
+.auth-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58}
+.auth-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,38,20,.7) 0%,rgba(10,38,20,.34) 45%,rgba(10,38,20,.86) 100%)}
+.auth-visual > *{position:relative;z-index:1}
+.auth-visual .brand{color:#fff}
+.auth-visual .brand-word small{color:#a7c2a2}
+.auth-visual .brand-mark{background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.auth-quote{max-width:420px}
+.auth-quote .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#e5efdf}
+.auth-quote h2{color:#fff;font-size:clamp(27px,3.1vw,38px);line-height:1.1;letter-spacing:-.04em;margin:15px 0 12px}
+.auth-quote p{font-size:13px;line-height:1.65;color:#c3d5bd;max-width:38ch}
+.auth-tray-card{align-self:flex-start;background:rgba(255,253,248,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);border-radius:12px;padding:12px 14px;margin-top:20px;min-width:205px}
+.auth-tray-card .small{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#b9cdb3;font-weight:700;margin-bottom:8px}
+.auth-tray-card .tray i{background:rgba(255,255,255,.3)}
+.auth-tray-card .tray i.out{background:#e5b76c}
+.auth-tray-card .legend{display:flex;gap:9px;font-size:9.5px;color:#c3d5bd;margin-top:8px;flex-wrap:wrap}
+.auth-tray-card .legend span{display:inline-flex;gap:4px;align-items:center}
+.auth-tray-card .legend i{width:6px;height:6px;border-radius:1px;background:#e5b76c;display:inline-block}
+.auth-tray-card .legend .g{background:#7cc487}.auth-tray-card .legend .r{background:#e78b74}
+.auth-foot{font-size:10.5px;color:#a3bb9e;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auth-form-side{display:flex;flex-direction:column;justify-content:center;padding:34px;position:relative;background:var(--bg)}
+.auth-back{position:absolute;top:22px;left:26px;font-size:12px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.auth-back:hover{color:var(--green-700)}
+.auth-form-wrap{width:100%;max-width:390px;margin:0 auto}
+.auth-form-wrap .auth-eyebrow{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-700);font-weight:700}
+[data-theme="dark"] .auth-form-wrap .auth-eyebrow{color:var(--green)}
+.auth-form-wrap h1{font-size:clamp(27px,3vw,33px);letter-spacing:-.04em;margin:8px 0 7px}
+.auth-form-wrap .auth-sub{font-size:13px;color:var(--muted);margin-bottom:23px}
+.auth-form-wrap .field{margin-bottom:14px}
+.auth-form-wrap .input{min-height:48px}
+.auth-options{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;margin:4px 0 18px}
+.auth-options label{display:flex;gap:6px;align-items:center;color:var(--ink-2)}
+.auth-options a{color:var(--green-700);text-decoration:none;font-weight:600}
+[data-theme="dark"] .auth-options a{color:var(--green)}
+.auth-options a:hover{text-decoration:underline}
+.auth-demo{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.auth-demo .demo-head{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:8px}
+.demo-accounts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.demo-account{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 10px;text-align:left;min-height:48px}
+.demo-account:hover{border-color:var(--green)}
+.demo-account b{display:block;font-size:11px;font-weight:600}
+.demo-account span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.auth-help{font-size:10.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+.auth-help a{color:var(--green-700);font-weight:600;text-decoration:none}
+.auth-alert{display:none;padding:10px 12px;border-radius:8px;background:var(--red-soft);border:1px solid var(--red-line);color:var(--red);font-size:12px;margin-bottom:13px;align-items:flex-start;gap:7px}
+.auth-alert.show{display:flex}

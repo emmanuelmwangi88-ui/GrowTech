@@ -1,0 +1,71 @@
+/* ============================================================
+   tokens.css
+   Design tokens — colour, type, spacing, elevation. One source of truth.
+   ============================================================ */
+/* ============================================================
+   Growtech design tokens — one source of truth for colour/type
+   ============================================================ */
+:root{
+  --bg:#eef2ec;
+  --bg-soft:#f5f6ef;
+  --surface:#fffdf8;
+  --surface-2:#f3f6ee;
+  --ink:#17251b;
+  --ink-2:#344c3a;
+  --muted:#5c7061;
+  --line:#d8e1d4;
+  --line-strong:#c2d0be;
+  --green:#2f7a3b;
+  --green-600:#266431;
+  --green-700:#1d4f27;
+  --green-900:#12351c;
+  --green-50:#e7f0e2;
+  --amber:#a96c0d;
+  --amber-soft:#fbefd8;
+  --amber-line:#ecd9ad;
+  --red:#aa3927;
+  --red-soft:#f9e5df;
+  --red-line:#efc9be;
+  --cream:#f4efdf;
+  --clay:#b47a4f;
+  --tray-good:var(--green);
+  --shadow-sm:0 1px 2px rgba(23,37,27,.05);
+  --shadow:0 2px 4px rgba(23,37,27,.04),0 14px 34px -18px rgba(23,37,27,.24);
+  --shadow-lg:0 24px 60px -24px rgba(23,37,27,.35);
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --font-head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --sidebar:264px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+/* Dark mode: a "night greenhouse" palette. Deep petrol-teal replaces the
+   old near-black green, with a citrus-lime accent used for primary actions. */
+[data-theme="dark"]{
+  --bg:#071a1c;
+  --bg-soft:#0a2022;
+  --surface:#0f292a;
+  --surface-2:#153334;
+  --ink:#f3f5e7;
+  --ink-2:#cfdbcf;
+  --muted:#95aea3;
+  --line:#234140;
+  --line-strong:#365754;
+  --green:#c9f26b;
+  --green-600:#dcff8d;
+  --green-700:#d8ff8c;
+  --green-900:#082d2c;
+  --green-50:#203a29;
+  --amber:#ffc46b;
+  --amber-soft:#3b2c17;
+  --amber-line:#63491f;
+  --red:#ff9d87;
+  --red-soft:#3e221d;
+  --red-line:#65342b;
+  --cream:#20352f;
+  --clay:#edb187;
+  --tray-good:#60d7a3;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 2px 4px rgba(0,0,0,.25),0 18px 38px -22px rgba(0,0,0,.8);
+  --shadow-lg:0 28px 68px -28px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
